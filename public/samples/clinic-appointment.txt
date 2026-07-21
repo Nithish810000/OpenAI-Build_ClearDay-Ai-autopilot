@@ -1,0 +1,11 @@
+HARBOR DENTAL — FICTIONAL DEMO DOCUMENT
+Appointment Message
+
+Patient: Alex Morgan (fictional)
+
+Reminder: Alex has a dental cleaning on Tuesday, July 21, 2026 at 9:30 AM.
+
+Reply YES by Monday, July 20 at 9:30 AM to keep this appointment.
+
+This document, clinic, person, and event are fictional and were created only
+for the ClearDay hackathon demo. It is not medical advice.

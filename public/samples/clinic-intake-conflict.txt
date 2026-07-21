@@ -1,0 +1,11 @@
+HARBOR DENTAL — FICTIONAL DEMO DOCUMENT
+Pre-visit Intake Form
+
+Patient: Alex Morgan (fictional)
+
+Alex's dental cleaning is scheduled for Wednesday, July 22, 2026 at 9:30 AM.
+
+Bring the completed medical history page and a photo ID.
+
+This document, clinic, person, and event are fictional and were created only
+for the ClearDay hackathon demo. It is not medical advice.
