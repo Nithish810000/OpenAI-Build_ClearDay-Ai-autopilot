@@ -6,6 +6,14 @@ Turn household messages and paperwork into a private, source-backed plan. Review
 
 **Portfolio release 0.2:** the incomplete uploaded snapshot has been restored to a runnable Next.js + Node/SQLite application. The earlier README described a Cloudflare D1 deployment whose source was not present. This release uses local SQLite and does not change any separately hosted deployment.
 
+## Restored demo screenshot
+
+Actual local browser capture using a fictional test account and the labelled text-only fallback. The sample pack was added more than once during verification, so the saved plan includes repeated samples. This is not a live-model or public-hosting demonstration.
+
+[Open the full screenshot](docs/screenshots/restored-demo.png)
+
+<img src="docs/screenshots/restored-demo.png" alt="ClearDay restored demo showing conflicting source dates, review-first tasks, evidence excerpts, and saved state for a fictional user" width="680" />
+
 ## Run from a fresh clone
 
 Requirements: Node.js **24.15+**, pnpm **11.25.0**.
