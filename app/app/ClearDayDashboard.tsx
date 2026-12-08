@@ -645,7 +645,7 @@ export default function ClearDayDashboard({
               <span className="conflict-icon" aria-hidden="true">!</span>
               <div>
                 <p className="eyebrow">Cross-source check</p>
-                <h2 id="conflict-heading">{conflicts.length} detail {conflicts.length === 1 ? "doesn’t" : "details don’t"} agree.</h2>
+                <h2 id="conflict-heading">{conflicts.length} {conflicts.length === 1 ? "detail doesn’t" : "details don’t"} agree.</h2>
                 <p>{conflicts[0].message}</p>
               </div>
               <button type="button" onClick={() => setSelectedId(conflicts[0].taskIds[0])}>Review conflict <span aria-hidden="true">→</span></button>
