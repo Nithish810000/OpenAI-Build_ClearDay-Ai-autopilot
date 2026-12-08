@@ -14,12 +14,12 @@ Requirements: Node.js **24.15+**, pnpm **11.25.0**.
 git clone https://github.com/Nithish810000/OpenAI-Build_ClearDay-Ai-autopilot.git
 cd OpenAI-Build_ClearDay-Ai-autopilot
 pnpm install --frozen-lockfile
-pnpm setup
+pnpm run setup:local
 pnpm db:migrate
 pnpm dev
 ```
 
-Open http://localhost:3000, create a fictional account, and select **Start with the sample pack**. No model key is required for the explicitly labelled **text-only demo**. `pnpm setup` generates a random local authentication secret and preserves existing configuration.
+Open http://localhost:3000, create a fictional account, and select **Start with the sample pack**. No model key is required for the explicitly labelled **text-only demo**. `pnpm run setup:local` generates a random local authentication secret and preserves existing configuration.
 
 ## What works
 

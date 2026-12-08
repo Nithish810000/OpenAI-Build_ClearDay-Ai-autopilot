@@ -10,13 +10,13 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "test": "tsx --test tests/*.test.ts",
     "db:migrate": "tsx scripts/migrate.ts",
     "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm build",
     "test:smoke": "tsx scripts/smoke.ts",
-    "setup": "tsx scripts/setup.ts"
+    "setup:local": "tsx scripts/setup.ts"
   },
   "dependencies": {
     "next": "16.5.1",
