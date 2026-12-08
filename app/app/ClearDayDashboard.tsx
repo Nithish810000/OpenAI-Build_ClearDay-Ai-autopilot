@@ -9,6 +9,7 @@ import {
   type DragEvent,
 } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 
 type Task = {
@@ -348,6 +349,7 @@ export default function ClearDayDashboard({
   initialBriefing,
   initialMode,
 }: DashboardProps) {
+  const router = useRouter();
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
   const [selectedId, setSelectedId] = useState(initialTasks[0]?.id ?? "");
   const [view, setView] = useState<"today" | "inbox" | "timeline" | "done">("today");
@@ -470,7 +472,7 @@ export default function ClearDayDashboard({
         result.tasks.length === 0
           ? "No source-backed actions found. Your plan is clear."
           : result.mode === "live"
-            ? `GPT-5.6 found ${result.tasks.length} next actions${resultConflicts.length ? ` and ${resultConflicts.length} conflict` : ""}.`
+            ? `Live AI found ${result.tasks.length} next actions${resultConflicts.length ? ` and ${resultConflicts.length} conflict` : ""}.`
             : `Demo analysis created ${result.tasks.length} next actions${resultConflicts.length ? ` and flagged ${resultConflicts.length} conflict` : ""}.`,
       );
     } catch (caught) {
@@ -519,7 +521,7 @@ export default function ClearDayDashboard({
   const signOut = async () => {
     await authClient.signOut({
       fetchOptions: {
-        onSuccess: () => window.location.assign("/"),
+        onSuccess: () => { router.push("/"); router.refresh(); },
       },
     });
   };
@@ -634,7 +636,7 @@ export default function ClearDayDashboard({
             </div>
             <div className={`model-status ${analysisMode}`}>
               <span aria-hidden="true" />
-              {analysisMode === "live" ? "Saved · GPT-5.6 live" : analysisMode === "demo" ? "Saved · disclosed fallback" : "Private plan · synced"}
+              {analysisMode === "live" ? "Saved · Live AI live" : analysisMode === "demo" ? "Saved · disclosed fallback" : "Private plan · synced"}
             </div>
           </section>
 
@@ -643,7 +645,7 @@ export default function ClearDayDashboard({
               <span className="conflict-icon" aria-hidden="true">!</span>
               <div>
                 <p className="eyebrow">Cross-source check</p>
-                <h2 id="conflict-heading">{conflicts.length} detail {conflicts.length === 1 ? "doesn’t" : "details don’t"} agree.</h2>
+                <h2 id="conflict-heading">{conflicts.length} {conflicts.length === 1 ? "detail doesn’t" : "details don’t"} agree.</h2>
                 <p>{conflicts[0].message}</p>
               </div>
               <button type="button" onClick={() => setSelectedId(conflicts[0].taskIds[0])}>Review conflict <span aria-hidden="true">→</span></button>
@@ -719,7 +721,7 @@ export default function ClearDayDashboard({
               <aside className="detail-panel" aria-labelledby="detail-title">
                 <div className="detail-topline">
                   <span className={`detail-category ${selectedTask.category}`}>{categoryLabels[selectedTask.category]}</span>
-                  <span className="confidence">{Math.round(selectedTask.confidence * 100)}% grounded</span>
+                  <span className="confidence">{Math.round(selectedTask.confidence * 100)}% extraction score</span>
                 </div>
                 <h2 id="detail-title">{selectedTask.title}</h2>
                 <p className="detail-summary">{selectedTask.summary}</p>
@@ -815,7 +817,7 @@ export default function ClearDayDashboard({
             ) : (
               <div className="analysis-state" aria-live="polite">
                 <div className="analysis-orbit" aria-hidden="true"><span /><i /></div>
-                <p className="eyebrow">GPT-5.6 is organizing</p>
+                <p className="eyebrow">Live AI is organizing</p>
                 <h2 id="intake-title">Turning paperwork<br />into a plan.</h2>
                 <div className="analysis-steps">
                   {["Reading every source", "Checking dates and conflicts", "Scoring deadline risk", "Preparing approval-ready actions"].map((label, index) => (

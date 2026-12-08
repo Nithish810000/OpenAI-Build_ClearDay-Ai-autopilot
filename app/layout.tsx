@@ -1,23 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
+
 import { headers } from "next/headers";
 import "./globals.css";
 
-const dmSans = DM_Sans({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
 
-const fraunces = Fraunces({
-  variable: "--font-display",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const title = "ClearDay — Household admin, made safer";
 const description =
-  "Catch conflicts and understand deadline risk across rent, health, school, and household paperwork with GPT-5.6.";
+  "Catch conflicts and understand deadline risk across rent, health, school, and household paperwork with source evidence.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
@@ -73,7 +63,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${dmSans.variable} ${fraunces.variable}`}>{children}</body>
+      <body >{children}</body>
     </html>
   );
 }

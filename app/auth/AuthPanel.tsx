@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { authClient } from "@/lib/auth-client";
 
 type AuthPanelProps = { mode: "sign-in" | "sign-up" };
 
 export default function AuthPanel({ mode }: AuthPanelProps) {
+  const router = useRouter();
   const signingUp = mode === "sign-up";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -40,7 +42,7 @@ export default function AuthPanel({ mode }: AuthPanelProps) {
         : await authClient.signIn.email({ email: email.trim(), password, callbackURL: "/app" });
 
       if (response.error) throw new Error(response.error.message || "We could not complete that request.");
-      window.location.assign("/app");
+      router.push("/app"); router.refresh();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "We could not complete that request.");
     } finally {
